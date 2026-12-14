@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="MultiAct 2 links everyday sounds to activities and their stages in 100.03 hours of audio. Listen to 60-second excerpts and explore the relationships between activities, sub-activities and sound events.">
+  <meta name="referrer" content="no-referrer">
+  <title>MultiAct 2 · Structured activity understanding in long-form audio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="overlaps.js"></script>
+  <script defer src="sankey.js"></script>
+</head>
+<body>
+<a href="#explorer" class="skip">Skip to annotation explorer</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="">MultiAct <span>2</span></a>
+    <nav id="sections" aria-label="Main navigation">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <button id="menu" aria-expanded="false" aria-controls="sections" aria-label="Open navigation"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main>
+  <section id="overview" aria-labelledby="title">
+    <div class="wrap hero">
+      <div class="intro">
+        <h1 id="title">MultiAct <span>2</span></h1>
+        <p class="subtitle">A Dataset for Structured Activity Understanding in Long-Form Audio</p>
+        <div class="actions">
+          <a class="btn blue" href="#explorer">Explore annotations<i data-icon="down"></i></a>
+          <a class="btn" href="#dataset"><i data-icon="database"></i>Dataset</a>
+        </div>
+      </div>
+      <figure class="landscape" aria-label="Interactive audio preview">
+        <div id="relief">
+          <canvas id="spectrum" width="1320" height="650" role="img"></canvas>
+          <div id="pins"></div>
+        </div>
+        <figcaption class="mini">
+          <button class="play" aria-label="Play excerpt" title="Play excerpt"><i data-icon="play"></i></button>
+          <label class="listen"><select id="listen" aria-label="Recording scene"><option value="cooking">Cooking</option><option value="carpentry">Carpentry</option><option value="household">Household</option></select><i data-icon="chevron"></i></label>
+          <input class="seek" type="range" min="0" max="60" step=".01" value="0" aria-label="Seek in preview">
+          <span class="elapsed"><span class="current">00:00</span> / 01:00</span>
+        </figcaption>
+      </figure>
+    </div>
+    <dl class="wrap stats" aria-label="Dataset totals">
+      <div><i data-icon="wave"></i><dt>Hours of audio</dt><dd>100.03</dd></div>
+      <div><i data-icon="tapes"></i><dt>Recordings</dt><dd>406</dd></div>
+      <div><i data-icon="layers"></i><dt>Sub-activity intervals</dt><dd>5,667</dd></div>
+      <div><i data-icon="pulse"></i><dt>Sound events</dt><dd>44,822</dd></div>
+    </dl>
+  </section>
+  <noscript>Enable JavaScript for the audio player, annotations and interactive Sankey diagram.</noscript>
+  <section class="band tint" id="explorer" aria-labelledby="exploreTitle">
+    <div class="wrap">
+      <div class="sectionTop">
+        <div><h2 id="exploreTitle">Annotation explorer</h2><p>Listen to a one-minute excerpt and follow the activity, its stages and overlapping sounds.</p></div>
+        <div id="scenes" role="group" aria-label="Training recording"></div>
+      </div>
+      <div class="panel work" id="work">
+        <div class="recordHead">
+          <h3 id="recordTitle"></h3>
+          <div id="metadata" class="subtle"></div>
+        </div>
+        <div class="audioLine">
+          <button class="play" aria-label="Play excerpt" title="Play excerpt"><i data-icon="play"></i></button>
+          <div id="envelope"><canvas id="wave" aria-hidden="true"></canvas><input class="seek" type="range" min="0" step=".01" max="60" value="0" aria-label="Seek along waveform"></div>
+          <span class="elapsed"><span class="current">00:00</span><span class="clipDuration"> / 01:00</span></span>
+          <button id="speed" title="Change playback speed" aria-label="Playback speed, 1 times">1×</button>
+        </div>
+        <audio id="audio" preload="metadata"></audio><span id="error" role="alert" hidden></span>
+        <div id="timeline"></div>
+        <div id="now" class="subtle" hidden></div>
+        <p id="timelineHint" class="subtle">Select an interval to jump to its start. All times are relative to the 60-second excerpt.</p>
+        <div id="detail" aria-live="polite"></div>
+        <details id="table">
+          <summary>Annotation intervals <span id="count"></span><i data-icon="chevron"></i></summary>
+          <div class="tools">
+            <label class="search"><i data-icon="search"></i><input type="search" id="filter" aria-label="Search by class or ID" placeholder="Search by class or ID"></label>
+            <select id="level" aria-label="Filter by level"><option value="">All levels</option><option>ACT</option><option>SUB</option><option>EVT</option></select>
+          </div>
+          <div class="scroll"><table><thead><tr><th>Level</th><th>Class</th><th>Start (s)</th><th>End (s)</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div id="pages"></div>
+          <div class="recordFooter"><span id="recID"></span><a class="link" href="https://huggingface.co/datasets/PennyZhang1003/MultiAct2/blob/3bf438e1f64fa32805fe005775a5d5dc3030521c/data/train.jsonl" target="_blank" rel="noopener noreferrer">Training annotations on Hugging Face<i data-icon="external"></i></a></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="band wrap" id="dataset" aria-labelledby="datasetTitle">
+    <div class="sectionTop">
+      <div><h2 id="datasetTitle">Dataset</h2><p>324 recordings from Ego4D v2 and 82 from EPIC-KITCHENS-100.</p></div>
+      <button class="btn" id="vocab"><i data-icon="book"></i>Browse classes</button>
+    </div>
+    <div class="dataGrid">
+      <div class="coverage">
+        <div class="lineTitle"><h3>Recording time</h3><div class="switch" role="group" aria-label="Group data"><button id="byScene" aria-pressed="true">By scene</button><button id="bySplit" aria-pressed="false">By split</button></div></div>
+        <div id="coverage" aria-live="polite"></div>
+      </div>
+      <div class="definitions"><h3>Annotation levels</h3>
+        <dl>
+          <div><dt><span class="tag ACT">ACT</span>Activity</dt><dd>The principal goal of the recording.</dd><dd>29 classes</dd></div>
+          <div><dt><span class="tag SUB">SUB</span>Sub-activity</dt><dd>A stage with a start and end time.</dd><dd>73 classes</dd></div>
+          <div><dt><span class="tag EVT">EVT</span>Sound event</dt><dd>A sound that can overlap other sounds or stages.</dd><dd>65 classes</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure id="hierarchy" aria-labelledby="flowTitle" aria-describedby="flowNote">
+      <div class="lineTitle">
+        <h3 id="flowTitle">Activity hierarchy</h3>
+        <div class="flowTools">
+          <div class="switch" id="flowScenes" role="group" aria-label="Filter hierarchy by scene">
+            <button data-scene="" aria-pressed="true">All scenes</button>
+            <button data-scene="carpentry" aria-pressed="false">Carpentry</button>
+            <button data-scene="cooking" aria-pressed="false">Cooking</button>
+            <button data-scene="household" aria-pressed="false">Household</button>
+          </div>
+          <select id="flowClass" aria-label="Filter hierarchy by class"></select>
+        </div>
+      </div>
+      <div id="flowSummary" class="subtle" aria-live="polite"></div>
+      <div id="flowHeads" aria-hidden="true">
+        <span class="ACT">Activity</span><span class="SUB">Sub-activity</span><span class="EVT">Sound event</span>
+      </div>
+      <div id="sankey" role="group" aria-label="Sankey diagram of the most frequent activity, sub-activity and sound event paths"></div>
+      <output id="flowDetail" aria-live="polite"></output>
+      <figcaption class="subtle" id="flowNote">Wider bands indicate more overlaps between sound events and sub-activities. Each event counts once for every sub-activity interval it overlaps.</figcaption>
+    </figure>
+    <div class="resources">
+      <a class="link" href="https://huggingface.co/datasets/PennyZhang1003/MultiAct2/tree/3bf438e1f64fa32805fe005775a5d5dc3030521c" target="_blank" rel="noopener noreferrer">Dataset on Hugging Face<i data-icon="external"></i></a>
+    </div>
+    <p class="accessNote">Access to this dataset requires an authorised Hugging Face account.</p>
+  </section>
+  <section class="wrap band" id="skills" aria-labelledby="skillTitle">
+    <div class="sectionTop">
+      <div><h2 id="skillTitle">Annotation skills</h2><p>Six shared skills guide the annotation agent across all three scenes.</p></div>
+      <div class="skillSource"><a class="btn" href="https://github.com/PennyZhang9/MultiAct2/tree/main/skills" target="_blank" rel="noopener noreferrer">View skills on GitHub<i data-icon="external"></i></a><p class="accessNote">Repository access required</p></div>
+    </div>
+    <div id="skillList"></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <div class="footTop"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="">MultiAct <span>2</span></a><a class="link" href="#overview">Back to top<i data-icon="up"></i></a></div>
+  <p>MultiAct 2 annotations, skills and documentation are licensed under CC BY 4.0. Source recordings and frames remain subject to their original terms. <a href="files/license.txt" target="_blank" rel="noopener">Licences</a></p>
+</div></footer>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="lineTitle dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="modalBody"></div>
+</dialog>
+</body>
+</html>

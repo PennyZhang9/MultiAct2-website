@@ -1,0 +1,35 @@
+MultiAct 2
+Copyright (c) 2026 MultiAct 2 contributors
+
+Code
+----
+The MIT License covers the original code in this repository, including the
+website's HTML markup, stylesheets and JavaScript. The full terms are in
+LICENSES/MIT.txt.
+https://opensource.org/license/mit
+
+Skills and documentation
+------------------------
+Creative Commons Attribution 4.0 International (CC BY 4.0) covers the six
+SKILL.md files in the main project repository, the project README files and the original
+explanatory text on the website. The full terms are in LICENSES/CC-BY-4.0.txt.
+https://creativecommons.org/licenses/by/4.0/
+
+When sharing this material, credit the MultiAct 2 contributors, retain
+the applicable notices, link to the source and the license where reasonably
+practicable, and indicate any changes you made.
+https://github.com/PennyZhang9/MultiAct2
+
+Fonts
+-----
+The bundled DM Sans and IBM Plex Mono fonts are distributed under the
+SIL Open Font License 1.1. Their respective copyright and license notices
+are included in assets/dmsans-OFL.txt and
+assets/ibmplexmono-OFL.txt.
+
+Data and recordings
+-------------------
+For reuse of the MultiAct 2 annotations, consult the data card for the
+revision used in the paper. Access and reuse of the source recordings are
+subject to the terms of Ego4D and EPIC-KITCHENS.
+https://huggingface.co/datasets/PennyZhang1003/MultiAct2/tree/3bf438e1f64fa32805fe005775a5d5dc3030521c
